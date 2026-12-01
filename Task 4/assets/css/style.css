@@ -1,0 +1,276 @@
+@import './webcss.css';
+@import url('https://fonts.googleapis.com/css?family=Encode+Sans+Condensed');
+@import url('https://use.fontawesome.com/releases/v5.3.1/css/all.css');
+
+::-scrollbar{
+    width: 12px;  /* for vertical scrollbars */
+    height: 12px; /* for horizontal scrollbars */
+  }
+  ::-scrollbar-track,::-scrollbar-thumb{
+    background: rgba(0, 0, 0, 0.7);
+  }
+
+::-webkit-scrollbar{width: 12px;height: 12px;}::-webkit-scrollbar-track,::-webkit-scrollbar-thumb{background: rgba(0, 0, 0, 0.7);}::-moz-scrollbar{width: 12px;height: 12px;}::-moz-scrollbar-track,::-moz-scrollbar-thumb{background: rgba(0, 0, 0, 0.7);}::-o-scrollbar{width: 12px;height: 12px;}::-o-scrollbar-track,::-o-scrollbar-thumb{background: rgba(0, 0, 0, 0.7);}
+
+body{
+    width: 100vw;
+    height: 100vh;
+    font-family: 'Encode Sans Condensed', sans-serif;
+    background: #181818;
+    overflow: hidden;
+}
+
+#cont{
+    width: 84vw;
+    height: 76vh;
+    background: linear-gradient(to right, rgba(255,255,255,.5), rgba(255,255,255,.1));/*115deg*/
+    margin: 6vh 4vw;
+    /*box-shadow: 10px 10px 15px -10px rgba(0, 0, 0, 0.7);*/
+    overflow-y: auto;
+    padding: 3vh 4vw;
+    margin-top: 9vh;
+}
+#cont::before,#cont::after{
+    content: '';
+    height: 3vh;
+    background: inherit;
+    position: fixed;
+    left: 4vw;
+    width: 92vw;
+}
+#cont::before{
+    top: 6vh;
+}
+#cont::after{
+    bottom: calc(6vh + 1px);
+}
+
+h1{
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid black;
+    padding-bottom: 1vh;
+    margin-bottom: 3vh;
+}
+
+#gcont{
+    display: flex;
+    flex-flow: row wrap;
+    margin-left: -4px; /* Adjustment for the gutter */
+    width: 100%;
+}
+.gitem{
+    flex: auto;
+    height: 250px;
+    min-width: 150px;
+    margin: 0 8px 8px 0;
+    position: relative;
+    opacity: .5;
+    transition: 300ms opacity ease-in-out;
+    transform-origin: center center;
+    perspective: 1000px;
+    overflow: hidden;
+    box-shadow: none;
+}
+.gitem:hover{
+    opacity: 1;
+}
+.gitem:nth-child(4n+1){
+    width: 250px;
+}
+.gitem:nth-child(4n+2){
+    width: 325px;
+}
+.gitem:nth-child(4n+3){
+    width: 180px;
+}
+.gitem:nth-child(4n+4){
+    width: 380px;
+}
+
+img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 300ms transform ease-in-out
+}
+.gitem:hover img{
+    transform: scale(1.2)
+}
+
+.title{
+    color: #eaeaea;
+    background: rgba(0, 0, 0, 0.7);
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 90%;
+    height: 20%;
+    padding: 0 5%;
+    padding-top: 10px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+    transform: rotateX(-85deg);
+    transform-origin: bottom center;
+    transition: 300ms transform,opacity ease-in-out;
+    opacity: 0;
+}
+.gitem:hover .title{
+    transform: rotateX(0deg);
+    opacity: 1;
+}
+/*TODO BLACK BLUR BACKGROUND*/
+#max{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+    /*display: none;*/
+    opacity: 0;
+    pointer-events: none;
+    display: flex;
+    transition: 300ms opacity ease-in-out;
+}
+#max.active{
+    opacity: 1;
+    pointer-events: all;
+}
+#max .maxcont{
+    display: flex;
+    justify-content: center;
+    height: 80vh;
+    box-shadow: 0 0 30px 5px black;
+    position: relative;
+    transition: 300ms width ease-in-out;
+    width: fit-content;
+}
+#max img{
+    height: 100%;
+    width: auto;
+    transition: 300ms width ease-in-out;
+}
+#max .description{
+    background: #181819;
+    color: #eaeaea;
+    width: 20vw;
+    height: calc(100% - 6vh);
+    padding: 3vh 2vw;
+    box-shadow: inset 15px 0 15px -10px rgba(0, 0, 0, 0.7);
+    height: 100%;
+    height: calc(100% - 6vh);
+    overflow-x: hidden;
+    grid-auto-rows: min-content;
+    overflow-y: auto;
+}
+#max .controls{
+    font-size: 2rem;
+}
+#max .next{
+    font-size: 2.5rem;
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: linear-gradient(to left, rgba(0,0,0,.8), rgba(0,0,0,0));
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-right: 3vw;
+    padding-left: 7vw;
+    color: white;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    transition: 300ms opacity ease-in-out;
+}
+#max .previous{
+    font-size: 2.5rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: linear-gradient(to right, rgba(0,0,0,.8), rgba(0,0,0,0));
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 3vw;
+    padding-right: 7vw;
+    color: white;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    transition: 300ms opacity ease-in-out;
+}
+#max .next:hover,#max .previous:hover{
+    opacity: 1;
+}
+
+#max .close{
+    position: absolute;
+    top: 0;
+    right: 12px;
+    padding: 1vw;
+    color: white;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+    transition: 300ms transform,opacity ease-in-out;
+    opacity: 0.05;
+}
+#max .close:hover{
+    transform: scale(1.2);
+    opacity: 1;
+}
+#max .slideshow{
+    font-size: 1.7rem;
+    position: absolute;
+    top: 0;
+    right: calc(1vw + 1em + 12px);
+    padding: calc(1vw + .1rem);
+    color: white;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+    transition: 300ms transform,text-shadow,opacity ease-in-out;
+    opacity: 0.05;
+}
+#max .slideshow:hover{
+    transform: scale(1.2) rotateZ(180deg);
+    text-shadow: -2px -2px 5px rgba(0, 0, 0, 0.7);
+    opacity: 1;
+}
+
+#max .description{
+    visibility: visible;
+    background: #181819;
+    color: #eaeaea;
+    width: 20vw;
+    height: calc(100% - 6vh);
+    padding: 3vh 2vw;
+    box-shadow: inset 15px 0 15px -10px rgba(0, 0, 0, 0.7);
+}
+#max .dtitle{
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid #eaeaea;
+    padding-bottom: .5em;
+    margin-bottom: 1em;
+}
+#max .genInfo{
+    font-size: .8rem;
+    font-style: italic;
+    grid-column-start: 7;
+    padding-bottom: .7rem;
+    grid-column: 8 / span 4;
+    list-style-type: square;
+}
+.genInfo li{
+    padding-bottom: .3rem;
+    display: list-item;
+}
+.tag{
+    border: 1px solid #eaeaea;
+    border-radius: 5px;
+    text-transform: uppercase;
+    display: inline-block;
+    padding: 3px;
+    text-align: center;
+    margin-right: 5px;
+    font-style: initial;
+}

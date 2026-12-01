@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css?family=Encode+Sans+Condensed');
+@import url('https://use.fontawesome.com/releases/v5.3.1/css/all.css');
+
+::-scrollbar{
+    width: 7px;  /* for vertical scrollbars */
+    height: 7px; /* for horizontal scrollbars */
+  }
+  ::-scrollbar-track,::-scrollbar-thumb{
+    background: rgba(0, 0, 0, 0.7);
+  }
+
+::-webkit-scrollbar{width: 7px;height: 7px;}::-webkit-scrollbar-track,::-webkit-scrollbar-thumb{background: rgba(0, 0, 0, 0.7);}::-moz-scrollbar{width: 7px;height: 7px;}::-moz-scrollbar-track,::-moz-scrollbar-thumb{background: rgba(0, 0, 0, 0.7);}::-o-scrollbar{width: 7px;height: 7px;}::-o-scrollbar-track,::-o-scrollbar-thumb{background: rgba(0, 0, 0, 0.7);}
+
+#map{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+}
+.minfo{
+    max-height: 30vh;
+    font-family: 'Encode Sans Condensed', sans-serif;
+}
+.minfo .panorama{
+    width: 20vw;
+    height: 15vh;
+    background-repeat: no-repeat;
+    background-position: center center;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    position: relative;
+    margin-bottom: 2vh;
+    box-shadow: inset 0 0 25px 5px rgba(0, 0, 0, 0.7);
+}
+.minfo .panorama h1{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    color: white;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 1);
+    padding-bottom: 4px;
+    padding-right: 10px;
+}
+.minfo address{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-bottom: 2vh;
+    margin-bottom: 2vh;
+    border-bottom: 2px solid #eaeaea;
+}
+.minfo address ul{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    font-size: 1.5rem;
+}
+a{
+    color: #aaaaaa;
+    transition: 300ms color ease-in-out;
+}
+a:hover{
+    color: #161616;
+}
+.minfo span{
+    width: 20vw;
+}
+
+nav ul{
+    font-family: 'Encode Sans Condensed', sans-serif;
+    position: fixed;
+    bottom: 0;
+    left: 32.5vw;
+    width: 35vw;
+    height: 7vh;
+    background: #eaeaea;
+    border-right: 2px solid #eaeaea;
+    border-left: 2px solid #eaeaea;
+    border-top: 2px solid #eaeaea;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    opacity: .3;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    transition: 300ms opacity ease-in-out;
+}
+nav ul li{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    background: #161616;
+    color: #eaeaea;
+}
+nav ul li:first-of-type{
+    border-top-left-radius: 10px;
+}
+nav ul li:last-of-type{
+    border-top-right-radius: 10px;
+}
+nav ul li a{
+    border-top-left-radius: 10px;
+    background: #eaeaea;
+    color: #161616;
+    text-shadow: none;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 300ms background,color ease-in-out;
+}
+nav ul:hover{
+    opacity: 1;
+}
+
+nav ul li a:hover{
+    background: black;
+    color: #eaeaea;
+}

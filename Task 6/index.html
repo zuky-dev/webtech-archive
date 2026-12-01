@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <base href="./assets/">
+    <meta name="author" content="Lukáš Odler">
+    <meta name="designer" content="Lukáš Odler">
+    <meta name="copyright" content="Lukáš Odler">
+    <meta name="description" content="Zadanie 6 predmetu WEBTECH1 FEI B-API">
+    <meta property="og:title" content="Graf | Lukáš Odler">
+    <meta property="og:image" content="http://147.175.98.102/~xodler/webte/Z6_odler/assets/images/favicon.png">
+    <meta property="og:description" content="Zadanie 6 predmetu WEBTECH1 FEI B-API">
+    <meta name="keywords" content="Lukáš Odler, ZukyDesigns, FEI, API, WEBTECH">
+    <title>Graf | Lukáš Odler</title>
+    <link rel="shortcut icon" href="images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="container">
+        <div id="graph"></div>
+        <div id="options">
+            <div id="optcont" class="grid">
+                <h2 class="gc-12">Legenda</h2>
+                <div class="checkcont gc-12 active">
+                    <input type="checkbox" id="sin" class="check" checked>
+                    <label for="sin">Sin(x)</label>
+                </div>
+                <div class="checkcont gc-12 active">
+                    <input type="checkbox" id="cos" class="check" checked>
+                    <label for="cos">Cos(x)</label>
+                </div>
+                <button id="button" class="stop gc-12">Stop</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

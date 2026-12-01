@@ -1,0 +1,176 @@
+@import './webcss.css';
+@import url('https://fonts.googleapis.com/css?family=Encode+Sans+Condensed');
+@import url('https://use.fontawesome.com/releases/v5.3.1/css/all.css');
+::-scrollbar{
+    width: 12px;  /* for vertical scrollbars */
+    height: 12px; /* for horizontal scrollbars */
+}
+::-scrollbar-track,::-scrollbar-thumb{
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 5px;
+}
+::-webkit-scrollbar{width: 12px;height: 12px;}::-webkit-scrollbar-track,::-webkit-scrollbar-thumb{background: rgba(0, 0, 0, 0.7);border-radius: 5px}::-moz-scrollbar{width: 12px;height: 12px;}::-moz-scrollbar-track,::-moz-scrollbar-thumb{background: rgba(0, 0, 0, 0.7);border-radius: 5px}::-o-scrollbar{width: 12px;height: 12px;}::-o-scrollbar-track,::-o-scrollbar-thumb{background: rgba(0, 0, 0, 0.7);border-radius: 5px}
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    background: #181818;
+    font-family: 'Encode Sans Condensed', sans-serif;
+}
+#container{
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    perspective: 1000px;
+}
+#graph{
+    width: calc(60vw - 2vw);
+    height: calc(70vh - 1vw);
+    background: linear-gradient(-70deg, rgba(255,255,255,1), rgba(255,255,255,.8), rgba(255,255,255,.1));
+    z-index: 100;
+    transform: translateX(10vw);
+    transition: 300ms all ease-in-out;
+    padding: 1vw 1vw;
+}
+#container:hover #graph{
+    transform: translateZ(0);
+}
+#options{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 90;
+    width: calc(20vw - 1vw);
+    height: calc(70vh - 1vw);
+    padding: 1vw;
+    background: white;
+    transform-origin: right center;
+    transform: rotateY(-90deg) translateZ(20vw) translateX(-5vw);
+    position: relative;
+    opacity: 0;
+    transition: 300ms all ease-in-out;
+}
+#optcont{
+    grid-auto-rows: min-content;
+}
+#container:hover #options{
+    transform: rotateY(0deg);
+    right: 1px;
+    opacity: 1;
+}
+#container::before{
+    content: '';
+    width: 60vw;
+    height: 70vh;
+    transform: translateX(10vw);
+    position: absolute;
+    box-shadow: 10px 10px 15px -10px rgba(0, 0, 0, 0.7);
+    transition: 300ms all ease-in-out;
+}
+#container:hover::before{
+    width: 80vw;
+    transform: translateX(0);
+}
+input[type="checkbox"]{
+    position: relative;
+    width: 6px;
+    height: 6px;
+    margin: 10px;
+    border-radius: 10px;
+}
+input[type="checkbox"]::before{
+    position: absolute;
+    background: white;
+    box-shadow: inset -5px 5px 3px rgba(0, 0, 0, 0.3);
+    top: -6px;
+    left: -6px;
+    width: 16px;
+    height: 16px;
+    border: none;
+    content: '';
+    transition: 300ms all ease-in-out;
+    border: 2px solid white;
+    border-radius: 5px;
+}
+input[type="checkbox"]:hover::before{
+    border-color: rgba(242, 244, 248, 0.1);
+}
+input[type="checkbox"]:focus::before{
+    border-color:#0091d4;
+}
+input[type="checkbox"]::after{
+    position: absolute;
+    background: #0091d4;
+    top: 4px;/*calc(50% + 2px);*/
+    left: 4px;
+    transform: translateX(-50%) translateY(-50%);
+    width: 0%;
+    height: 0%;
+    border: none;
+    content: '';
+    border-radius: 3px;
+    transition: 300ms all ease-in-out;
+}
+input[type="checkbox"]:checked::after{
+    width: 13px;
+    height: 13px;
+}
+#sin:checked::after{
+    background: red;
+}
+#cos:focus::before,#sin:focus::before{
+    border-color: transparent;
+}
+#cos:checked::after{
+    background: blue;
+}
+#button{
+    font-family: 'Encode Sans Condensed', sans-serif;
+}
+h2{
+    text-align: center;
+    border-bottom: 1px #181818 solid;
+    padding: 0 1rem;
+    padding-bottom: .2rem;
+    margin-bottom: .4rem;
+}
+.checkcont{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.check + label{
+    opacity: 0.3;
+    transition: 300ms all ease-in-out;
+}
+.check:checked + label{
+    opacity: 1;
+}
+#button{
+    color: #181818;
+    background: transparent;
+    border: 2px solid #181818;
+    border-radius: 5px;
+    padding: .5vw;
+    box-shadow: 0 0 0 transparent;
+    transition: 300ms all ease-in-out;
+    font-size: 16px;
+    margin: .5rem;
+}
+#button:focus{
+    outline: none;
+}
+#button:hover{
+    color: white;
+    border-color: transparent;
+    box-shadow: inset 5px 5px 3px rgba(0, 0, 0, 0.3);
+    text-shadow: 5px 5px 3px rgba(0, 0, 0, 0.3);
+}
+#button.stop:hover{
+    background: red;
+}
+#button.restart:hover{
+    background: green;
+}

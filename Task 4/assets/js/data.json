@@ -1,0 +1,50 @@
+[
+    {
+        "src": "trener.jpg",
+        "title": "Trénerský kurz",
+        "author": "SATKD",
+        "date": "20.10.2018",
+        "tags": ["TKD","1.KV", "1.DAN"],
+        "description": "Fotka z minulotýždňovej akcie v Krompachoch"
+    },
+    {
+        "src": "vystupko.jpg",
+        "title": "Nohy od seba",
+        "author": "Ryong",
+        "date": "12.09.2018",
+        "tags": ["TKD","Ryong"],
+        "description": "Fotka z exibície"
+    },
+    {
+        "src": "ja.jpeg",
+        "title": "Trošku zápasenia na kempe",
+        "author": "Peter Németh",
+        "date": "25.08.2018",
+        "tags": ["bla","habla"],
+        "description": "Ale som mu dal haha"
+    },
+    {
+        "src": "open2.jpg",
+        "title": "Bratislava Open",
+        "author": "Zuky",
+        "date": "12.07.2018",
+        "tags": ["BAOPEN"],
+        "description": "Najväčí turnaj v str. EÚ"
+    },
+    {
+        "src": "open.jpg",
+        "title": "Bratislava Open",
+        "author": "Zuky",
+        "date": "12.07.2018",
+        "tags": ["bla","habla"],
+        "description": "A môj vytvorený banner"
+    },
+    {
+        "src": "medals.jpg",
+        "title": "Medajle",
+        "author": "Zuky",
+        "date": "12.07.2018",
+        "tags": ["Medal","Self-designed"],
+        "description": "Nádherné, že?"
+    }
+]

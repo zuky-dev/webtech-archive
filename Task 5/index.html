@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <base href="./assets/">
+    <meta name="author" content="Lukáš Odler">
+    <meta name="designer" content="Lukáš Odler">
+    <meta name="copyright" content="Lukáš Odler">
+    <meta name="description" content="Zadanie 5 predmetu WEBTECH1 FEI B-API">
+    <meta property="og:title" content="Prvočísla | Lukáš Odler">
+    <meta property="og:image" content="http://147.175.98.102/~xodler/webte/Z1_odler/assets/images/favicon.png">
+    <meta property="og:description" content="Zadanie 5 predmetu WEBTECH1 FEI B-API">
+    <meta name="keywords" content="Lukáš Odler, ZukyDesigns, FEI, API, WEBTECH">
+    <title>Prvočísla | Lukáš Odler</title>
+    <link rel="shortcut icon" href="images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="loader" class="grid">
+        <div class="loader gc-4"></div>
+        <div class="loader gc-4"></div>
+        <div class="loader gc-4"></div>
+        <h3 class="gc-12">Pracujem...</h3>
+    </div>
+    <div id="error"><span>Error:&nbsp;&nbsp;&nbsp;&nbsp;Aplikácia nie je podporovaná prehliadačom. Akcia nemôže byť uskutočnená&nbsp;&nbsp;&nbsp;&nbsp;</span><span id="errmsg"></span><a href="../index.html" id="reload">Načítať znovu?</a></div>
+    <div id="warning">Interval je príliš rozsiahly. Možný výpočet sa nemusí úspešne vykonať.</div>
+    <div class="inputCont">
+        <h1>Hľadaj prvočísla</h1>
+        <input type="text" name="from" placeholder="Od" tabindex="1" id="left" class="numInput input">
+        <input type="text" name="to" placeholder="Do" tabindex="2" id="right" class="numInput input">
+        <div class="grid advancedOptions  correctInput">
+            <input type="checkbox" tabindex="3" name="toLow" id="toLow" class="gc-1 input">
+            <label for="toLow" class="gc-5">Zostupne</label>
+            <input type="checkbox" tabindex="4" name="realTime" id="realTime" class="gc-1 input">
+            <label for="realTime" class="gc-5">Priamy prenos</label>
+        </div>
+        <button id="countPrimes" tabindex="5" class="correctInput input">Nájdi prvočísla</button>
+    </div>
+    <div id="primesCont">
+        <div class="primes"><span class="prime"></span></div>
+        <div class="primes"><span class="prime"></span></div>
+        <div class="primes"><span class="prime"></span></div>
+    </div>
+    <div class="tr buttoncont">
+        <div id="hintcont">
+            <div id="hintinfo">
+                <div class="hintinfo grid">
+                    <div class="inf infButt gc-4">
+                        <span class="infoButton">Space</span>
+                    </div>
+                    <div class="inf gc-8">Ukázať/Skryť výsledky</div>
+                    <div class="inf infButt gc-4">
+                        <span class="infoButton">Tab</span>
+                    </div>
+                    <div class="inf gc-8">Pohyb v zadávacích poliach</div>
+                    <div class="inf infButt gc-4">
+                        <span class="infoButton">Enter</span>
+                    </div>
+                    <div class="inf gc-8">Akcia boxov a tlačidla</div>
+                </div>
+            </div>
+            <span id="hint">Nápoveda</span>
+        </div>
+        <button class="showTable">Zobraziť</button>
+    </div>
+    <div id="fullResult">
+        <div class="resultOptions">
+            <input type="search" name="searchNumber" id="searchNumber" placeholder="&#xf002;">
+            <button class="showTable tr">Skryť</button>
+        </div>
+        <h2>Výsledky</h2>
+        <div id="result"></div>
+    </div>
+    <footer class="progressCont">
+        <div id="progress"></div>
+        <div id="info">
+            <a id="sourceLink" href="https://medium.com/@sarahdherr/prime-number-algorithm-in-js-f9fb2439c7ae">Source algo</a>
+            <span id="copy">&copy; Lukáš Odler</span>
+        </div>
+    </footer>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

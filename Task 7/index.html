@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <base href="./assets/">
+    <meta name="author" content="Lukáš Odler">
+    <meta name="designer" content="Lukáš Odler">
+    <meta name="copyright" content="Lukáš Odler">
+    <meta name="description" content="Zadanie 7 predmetu WEBTECH1 FEI B-API">
+    <meta property="og:title" content="Mapa | Lukáš Odler">
+    <meta property="og:image" content="http://147.175.98.102/~xodler/webte/Z1_odler/assets/images/favicon.png">
+    <meta property="og:description" content="Zadanie 7 predmetu WEBTECH1 FEI B-API">
+    <meta name="keywords" content="Lukáš Odler, ZukyDesigns, FEI, API, WEBTECH">
+    <title>Google Maps | Lukas Odler</title>
+    <link rel="shortcut icon" href="images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/webcss.css">
+    <link rel="stylesheet" href="css/map.css">
+</head>
+<body>
+    <div id="map" class="active"></div>
+    <input type="text" name="from" id="from" placeholder="Štart z..">
+    <div id="search" class="grid">
+        <input type="radio" name="method" id="car" data-mode="DRIVING">
+        <label for="car" class="gc-4"><i class="fas fa-car"></i></label>
+        <input type="radio" name="method" id="bus" data-mode="TRANSIT" checked>
+        <label for="bus" class="gc-4"><i class="fas fa-bus"></i></label>
+        <input type="radio" name="method" id="foot" data-mode="WALKING">
+        <label for="foot" class="gc-4"><i class="fas fa-walking"></i></label>
+        <button id="searchbutt" type="submit" class="gc-12"><i class="fas fa-search"></i></button>
+    </div>
+    <div id="streetview">
+        <div id="streetviewChild"></div>
+    </div>
+    <button id="strw"><i class="fas fa-street-view"></i></button>
+    <footer>
+        <ul>
+            <li><span class="copy">&copy; API: Google</span></li>
+            <li><span class="copy">&copy; Code: Lukáš Odler</span></li>
+        </ul>
+    </footer>
+    <script src="js/markers.js"></script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDhoCIYSM0onaxuAI4BNt5qR3IAMPP_p0I&libraries=places&callback=initMap" type="text/javascript"></script>
+</body>
+</html>

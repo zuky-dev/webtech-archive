@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <base href="./assets/">
+    <meta name="author" content="Lukáš Odler">
+    <meta name="designer" content="Lukáš Odler">
+    <meta name="copyright" content="Lukáš Odler">
+    <meta name="description" content="Zadanie 4 predmetu WEBTECH1 FEI B-API">
+    <meta property="og:title" content="Galéria | Lukáš Odler">
+    <meta property="og:image" content="http://147.175.98.102/~xodler/webte/Z1_odler/assets/images/favicon.png">
+    <meta property="og:description" content="Zadanie 4 predmetu WEBTECH1 FEI B-API">
+    <meta name="keywords" content="Lukáš Odler, ZukyDesigns, FEI, API, WEBTECH">
+    <title>Galéria | Lukáš Odler</title>
+    <link rel="shortcut icon" href="images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="cont">
+        <h1>Galéria</h1>
+        <div id="gcont"></div>
+    </div>
+    <div id="max" data-arr='-1' data-state="false">
+        <div class="maxcont">
+            <img src="" alt="temp">
+            <div class="description grid">
+                <h2 class="dtitle gc-12"></h2>
+                <ul class="genInfo">
+                    <li class="author"></li>
+                    <li class="date"></li>
+                    <li class="keywords"></li>
+                </ul>
+                <span class="desc gc-12">
+                </span>
+            </div>
+            <div class="controls">
+                <i class="fas fa-angle-right next" onclick="change(parseInt(this.parentElement.parentElement.parentElement.dataset.arr)+1)"></i>
+                <i class="fas fa-angle-left previous" onclick="change(parseInt(this.parentElement.parentElement.parentElement.dataset.arr)-1)"></i>
+                <i class="fas fa-times close" onclick="closeBtn()"></i>
+                <i class="fas fa-sync slideshow" onclick="slideShow(parseInt(this.parentElement.parentElement.parentElement.dataset.arr),this.parentElement.parentElement.parentElement.dataset.state)"></i>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
